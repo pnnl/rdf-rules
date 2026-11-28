@@ -1,16 +1,17 @@
 from .construct import path
 from .base import BaseMeta
-from typing import Callable
 from pandas import DataFrame
 
+class types:
+    from typing import Callable
+    dfCallable = Callable[[DataFrame], DataFrame]
 
 class SelectQuery(str): ...
 
 from .prefixes import prefixes
-
 class QueryProc(BaseMeta):
     def __init__(self, *, query: SelectQuery | None = None, path: path.type | None = None,
-            func = Callable[[DataFrame], DataFrame],
+            func = types.dfCallable,
             data_prefix=prefixes['data'],
             data_id_prefix=prefixes['anon.id'],
             json2rdf_options = {},

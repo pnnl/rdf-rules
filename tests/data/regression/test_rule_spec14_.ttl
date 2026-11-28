@@ -1,0 +1,20 @@
+@prefix ns1: <urn:rdf-rules:data:> .
+@prefix ns2: <urn:rdf-rules:meta:> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+[] a rdf:Statement ;
+    rdf:object 0 ;
+    rdf:predicate ns1:index ;
+    rdf:subject _:N7abf1bfe3cc44f25a7fafe8459a39770 ;
+    ns2:function "test.f" .
+
+[] a rdf:Statement ;
+    rdf:object 1 ;
+    rdf:predicate ns1:p ;
+    rdf:subject _:N7abf1bfe3cc44f25a7fafe8459a39770 ;
+    ns2:function "test.f" .
+
+_:N7abf1bfe3cc44f25a7fafe8459a39770 ns1:index 0 ;
+    ns1:p 1 .
+
