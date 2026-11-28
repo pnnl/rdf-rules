@@ -59,6 +59,14 @@ class Maker:
     def make(self, ontology: orr.types.path.type, mode: orr.types.modes, **options) -> orr.Shifty:
         return self.orr.Shifty(mode, ontology, **options)
 
+    from . import python as py
+    @dispatch
+    def make(self, func: py.types.dfCallable, path: py.path.type, **options) -> py.QueryProc:
+        return self.py.QueryProc(path=path, func=func, **options)
+    @dispatch
+    def make(self, func: py.types.dfCallable, query: py.SelectQuery, **options) -> py.QueryProc:
+        return self.py.QueryProc(query=query, func=func, **options)
+
     @dispatch
     def make(self, p: tuple, **options):
         return self(*p, **options)

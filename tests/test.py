@@ -64,6 +64,12 @@ def serialize(ts, anon=True):
     return _
 
 
+def f(df):
+    df.columns
+    from pandas import DataFrame
+    _ = {'p':1}
+    return DataFrame([_])
+
 import rdf_rules.rule as rule
 import pandas as pd
 from json import load as jload
@@ -93,6 +99,8 @@ specs = [
     'reading_args': {'sheet_name': 'Sheet0', 'skiprows': 3, 'usecols': 'F:H',  } }),
 ([1,2,3,'a','b','c'], {'name': 'test'}),
 (Path(data_dir / 'test.parquet'),  {}),
+# pydf
+((f,  Path(query_dir / 'query.rq')), {} ),
 ]
 @pytest.mark.parametrize('spec',specs)
 def test_rule(spec, file_regression):
