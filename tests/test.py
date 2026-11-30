@@ -137,7 +137,7 @@ def test_engine(remove_null):
         ontologies=[data_dir / 'test-ontology.ttl'],
         remove_null=remove_null,
         # using fakedata.mapping.rq to mark mapped data
-        rules=[(data_dir / 'test.ttl', {'additional_params': {'path': 'fakedata.mapping.rq' } } ) ],
+        rules=[(data_dir / 'test.ttl', {'additional_params': {'path': 'fakedata.mapping.rq' } } ) ,  ],
         )
 
     wonulls, nulls = 475, 479

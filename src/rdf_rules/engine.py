@@ -30,8 +30,9 @@ def mkrule(a: tuple | Any,
         assert(callable(included_data))
         _.data_and_meta_options = {'include': included_data(_) }
 
-    from .data.base import BaseMeta as DataRule
-    if isinstance(_, DataRule):
+    from .data.base import BaseMeta     as DataRule
+    from .python    import QueryProc    as QueryProc
+    if isinstance(_, (DataRule, QueryProc)):
         _.null_values =  null_values
         
     return _

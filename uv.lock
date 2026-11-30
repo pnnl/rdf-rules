@@ -882,7 +882,7 @@ wheels = [
 
 [[package]]
 name = "rdf-rules"
-version = "2026.10.85"
+version = "2026.11.89"
 source = { editable = "." }
 dependencies = [
     { name = "beartype" },
